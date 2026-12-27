@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Buku Sederhana</title>
+  <link rel="stylesheet" href="katalogbuku.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Katalog Buku</h1>
+      <p>Catat, cari, dan kelompokkan koleksi bukumu dengan mudah</p>
+    </header>
+
+    <!-- Bagian Tambah Buku -->
+    <section class="panel">
+      <h2>Tambah Buku Baru</h2>
+      <form id="formBuku" class="form-grid">
+        <input type="text" id="inputJudul" placeholder="Judul buku" required>
+        <input type="text" id="inputPenulis" placeholder="Nama penulis" required>
+        <select id="inputKategori">
+          <option value="Teknologi">Teknologi</option>
+          <option value="Fiksi">Fiksi</option>
+          <option value="Pelajaran">Pelajaran</option>
+          <option value="Sejarah">Sejarah</option>
+        </select>
+        <button type="submit" class="btn-tambah">+ Tambah</button>
+      </form>
+    </section>
+
+    <!-- Bagian Cari & Filter -->
+    <section class="panel">
+      <div class="filter-bar">
+        <input type="text" id="cariJudul" placeholder="Cari judul buku...">
+        <select id="filterKategori">
+          <option value="Semua">Semua Kategori</option>
+          <option value="Teknologi">Teknologi</option>
+          <option value="Fiksi">Fiksi</option>
+          <option value="Pelajaran">Pelajaran</option>
+          <option value="Sejarah">Sejarah</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Informasi Jumlah Buku -->
+    <div class="info-bar">
+      <span>Daftar Koleksi</span>
+      <span id="jumlahBuku" class="badge-jumlah">0 buku</span>
+    </div>
+
+    <!-- Wadah Kartu Buku -->
+    <section id="daftarBuku" class="daftar-buku"></section>
+  </div>
+
+  <script>
+    // Data awal disimpan di dalam array
+    const bukuList = [
+      { judul: "Dasar Pemrograman Web", penulis: "Andi Prasetyo", kategori: "Teknologi" },
+      { judul: "Laskar Pelangi", penulis: "Andrea Hirata", kategori: "Fiksi" },
+      { judul: "Matematika Kelas X", penulis: "Kemendikbud", kategori: "Pelajaran" },
+      { judul: "Sejarah Nusantara", penulis: "Slamet Muljana", kategori: "Sejarah" }
+    ];
+
+    // Mengambil elemen HTML
+    const formBuku = document.getElementById("formBuku");
+    const inputJudul = document.getElementById("inputJudul");
+    const inputPenulis = document.getElementById("inputPenulis");
+    const inputKategori = document.getElementById("inputKategori");
+    const cariJudul = document.getElementById("cariJudul");
+    const filterKategori = document.getElementById("filterKategori");
+    const daftarBuku = document.getElementById("daftarBuku");
+    const jumlahBuku = document.getElementById("jumlahBuku");
+
+    // Fungsi untuk menampilkan buku ke layar
+    function tampilkanBuku() {
+      const kataKunci = cariJudul.value.toLowerCase().trim();
+      const kategoriDipilih = filterKategori.value;
+
+      // Filter menggunakan .filter() dan .includes()
+      const hasilFilter = bukuList.filter(function (buku) {
+        const cocokJudul = buku.judul.toLowerCase().includes(kataKunci);
+        const cocokKategori = kategoriDipilih === "Semua" || buku.kategori === kategoriDipilih;
+        return cocokJudul && cocokKategori;
+      });
+
+      // Update badge jumlah buku
+      jumlahBuku.textContent = hasilFilter.length + " buku";
+
+      // Kosongkan isi wadah sebelum diisi ulang
+      daftarBuku.innerHTML = "";
+
+      // Jika tidak ada hasil
+      if (hasilFilter.length === 0) {
+        daftarBuku.innerHTML = `<div class="kosong">Buku tidak ditemukan</div>`;
+        return;
+      }
+
+      // Buat kartu untuk setiap buku hasil filter
+      hasilFilter.forEach(function (buku) {
+        const indexAsli = bukuList.indexOf(buku);
+
+        const kartu = document.createElement("div");
+        kartu.className = "kartu kartu-" + buku.kategori;
+
+        kartu.innerHTML = `
+          <div>
+            <h3>${buku.judul}</h3>
+            <p class="penulis">oleh ${buku.penulis}</p>
+          </div>
+          <div class="kartu-footer">
+            <span class="label label-${buku.kategori}">${buku.kategori}</span>
+            <button class="btn-hapus" onclick="hapusBuku(${indexAsli})">Hapus</button>
+          </div>
+        `;
+
+        daftarBuku.appendChild(kartu);
+      });
+    }
+
+    // Event tambah buku saat form dikirim
+    formBuku.addEventListener("submit", function (event) {
+      event.preventDefault(); // Mencegah halaman reload
+
+      const judulBaru = inputJudul.value.trim();
+      const penulisBaru = inputPenulis.value.trim();
+      const kategoriBaru = inputKategori.value;
+
+      if (judulBaru === "" || penulisBaru === "") return;
+
+      bukuList.push({
+        judul: judulBaru,
+        penulis: penulisBaru,
+        kategori: kategoriBaru
+      });
+
+      formBuku.reset(); // Kosongkan input setelah ditambah
+      tampilkanBuku();
+    });
+
+    // Fungsi hapus buku menggunakan splice(index, 1)
+    function hapusBuku(index) {
+      bukuList.splice(index, 1);
+      tampilkanBuku();
+    }
+
+    // Event input untuk pencarian judul secara langsung
+    cariJudul.addEventListener("input", tampilkanBuku);
+
+    // Event change untuk filter kategori
+    filterKategori.addEventListener("change", tampilkanBuku);
+
+    // Tampilkan data awal saat halaman pertama kali dibuka
+    tampilkanBuku();
+  </script>
+</body>
+</html>
