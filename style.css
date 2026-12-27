@@ -1,0 +1,212 @@
+/* Reset dasar agar ukuran elemen lebih rapi */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f0f4f8; /* Latar biru keabuan lembut */
+  color: #1f2937;            /* Warna teks gelap agar nyaman dibaca */
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.container {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 24px;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+/* Ide Tampilan Tambahan: Progress Bar */
+.progress-wrapper {
+  margin-bottom: 20px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background-color: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: #2563eb;
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Form Input & Tombol Tambah */
+#todo-form {
+  display: flex;
+  gap: 10px;
+}
+
+#todo-input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 14px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#todo-input:focus {
+  border-color: #2563eb;
+}
+
+.btn-tambah {
+  background-color: #2563eb; /* Biru utama */
+  color: #ffffff;
+  border: none;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-tambah:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-tambah:active {
+  transform: scale(0.97);
+}
+
+.error-text {
+  color: #dc2626;
+  font-size: 13px;
+  margin-top: 6px;
+  min-height: 18px;
+}
+
+/* Info Jumlah Tugas */
+.status-info {
+  font-size: 14px;
+  color: #374151;
+  margin: 14px 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Daftar Tugas */
+#todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: #f9fafb;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.todo-item:hover {
+  background-color: #f3f4f6;
+}
+
+.todo-text {
+  flex: 1;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+/* Tampilan saat tugas selesai */
+.todo-item.selesai .todo-text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+.todo-item.selesai {
+  opacity: 0.7;
+}
+
+/* Tombol Aksi (Selesai & Hapus) */
+.todo-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-selesai {
+  background-color: #10b981; /* Hijau */
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-selesai:hover {
+  background-color: #059669;
+}
+
+.btn-belum-selesai {
+  background-color: #f59e0b;
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-belum-selesai:hover {
+  background-color: #d97706;
+}
+
+.btn-hapus {
+  background-color: #dc2626; /* Merah sesuai syarat tugas */
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-hapus:hover {
+  background-color: #b91c1c;
+}

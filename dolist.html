@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List Sederhana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Daftar Tugasku</h1>
+    <p class="subtitle">Catat dan selesaikan tugas harianmu dengan rapi.</p>
+
+    <!-- Ide Tampilan Tambahan: Progress Bar -->
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span>Kemajuan</span>
+        <span id="progress-text">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Form Tambah Tugas -->
+    <form id="todo-form">
+      <input 
+        type="text" 
+        id="todo-input" 
+        placeholder="Tulis tugas baru di sini..."
+      >
+      <button type="submit" class="btn-tambah">Tambah</button>
+    </form>
+    <p id="error-msg" class="error-text"></p>
+
+    <!-- Info Jumlah Tugas Belum Selesai -->
+    <div class="status-info">
+      Tugas belum selesai: <strong id="jumlah-belum">0</strong>
+    </div>
+
+    <!-- Daftar Tugas -->
+    <ul id="todo-list"></ul>
+  </div>
+
+  <script>
+    // Mengambil elemen HTML
+    const form = document.getElementById('todo-form');
+    const input = document.getElementById('todo-input');
+    const errorMsg = document.getElementById('error-msg');
+    const todoList = document.getElementById('todo-list');
+    const jumlahBelum = document.getElementById('jumlah-belum');
+    const progressText = document.getElementById('progress-text');
+    const progressBarFill = document.getElementById('progress-bar-fill');
+
+    // Fungsi untuk memperbarui jumlah tugas & progress bar
+    function perbaruiStatus() {
+      const semuaTugas = todoList.querySelectorAll('.todo-item');
+      const tugasSelesai = todoList.querySelectorAll('.todo-item.selesai');
+
+      const total = semuaTugas.length;
+      const selesai = tugasSelesai.length;
+      const belum = total - selesai;
+
+      // Tampilkan jumlah tugas yang belum selesai
+      jumlahBelum.textContent = belum;
+
+      // Hitung persentase progress bar
+      let persen = 0;
+      if (total > 0) {
+        persen = Math.round((selesai / total) * 100);
+      }
+
+      progressText.textContent = persen + '%';
+      progressBarFill.style.width = persen + '%';
+    }
+
+    // Event saat form dikirim (klik tombol Tambah atau tekan Enter)
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Mencegah halaman reload
+
+      const teksTugas = input.value.trim();
+
+      // Validasi: tolak input kosong
+      if (teksTugas === '') {
+        errorMsg.textContent = 'Tugas tidak boleh kosong!';
+        input.focus();
+        return;
+      }
+
+      // Hapus pesan error jika sudah valid
+      errorMsg.textContent = '';
+
+      // Buat elemen <li> baru
+      const li = document.createElement('li');
+      li.className = 'todo-item';
+
+      // Buat teks tugas
+      const span = document.createElement('span');
+      span.className = 'todo-text';
+      span.textContent = teksTugas;
+
+      // Buat wadah tombol
+      const actions = document.createElement('div');
+      actions.className = 'todo-actions';
+
+      // Tombol Selesai
+      const btnSelesai = document.createElement('button');
+      btnSelesai.textContent = 'Selesai';
+      btnSelesai.className = 'btn-selesai';
+      btnSelesai.addEventListener('click', function() {
+        li.classList.add('selesai');
+        perbaruiStatus();
+      });
+
+      // Tombol Belum Selesai
+      const btnBelumSelesai = document.createElement('button');
+      btnBelumSelesai.textContent = 'Belum Selesai';
+      btnBelumSelesai.className = 'btn-belum-selesai';
+      btnBelumSelesai.addEventListener('click', function() {
+        li.classList.remove('selesai');
+        perbaruiStatus();
+      });
+
+      // Tombol Hapus
+      const btnHapus = document.createElement('button');
+      btnHapus.textContent = 'Hapus';
+      btnHapus.className = 'btn-hapus';
+      btnHapus.addEventListener('click', function() {
+        li.remove();
+        perbaruiStatus();
+      });
+
+      // Gabungkan semua elemen ke dalam daftar
+      actions.appendChild(btnSelesai);
+      actions.appendChild(btnBelumSelesai);
+      actions.appendChild(btnHapus);
+      li.appendChild(span);
+      li.appendChild(actions);
+      todoList.appendChild(li);
+
+      // Kosongkan input & fokuskan kembali
+      input.value = '';
+      input.focus();
+
+      // Perbarui angka & progress bar
+      perbaruiStatus();
+    });
+  </script>
+</body>
+</html>
