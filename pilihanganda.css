@@ -1,0 +1,162 @@
+/* Reset dasar agar jarak rapi di semua browser */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Tema Warna Pink Serasi:
+   - Latar belakang: #FFF1F2 (Pink pastel lembut)
+   - Teks utama    : #4C0519 (Merah marun gelap)
+   - Aksen utama   : #E11D48 (Rose pink cerah)
+*/
+body {
+  background-color: #FFF1F2;
+  color: #4C0519;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Kartu utama kuis */
+.card {
+  background-color: #FFFFFF;
+  width: 100%;
+  max-width: 500px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(225, 29, 72, 0.1);
+  border: 1px solid #FECDD3;
+}
+
+/* IDE TAMBAHAN: Styling Progress Bar */
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background-color: #FFE4E6;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background-color: #E11D48;
+  transition: width 0.3s ease;
+}
+
+/* Keterangan nomor soal (misal: Soal 2 dari 5) */
+.nomor-soal {
+  font-size: 14px;
+  font-weight: 600;
+  color: #E11D48;
+  margin-bottom: 8px;
+}
+
+/* Teks pertanyaan */
+.pertanyaan {
+  font-size: 20px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Daftar tombol pilihan disusun ke bawah */
+.pilihan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+/* Tombol pilihan selebar kartu */
+.btn-pilihan {
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 16px;
+  color: #4C0519;
+  background-color: #FFF5F6;
+  border: 2px solid #FECDD3;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Efek saat kursor diarahkan ke tombol pilihan */
+.btn-pilihan:hover:not(:disabled) {
+  border-color: #E11D48;
+  background-color: #FFE4E6;
+  transform: translateY(-2px);
+}
+
+/* Warna saat jawaban benar (Hijau) */
+.btn-pilihan.benar {
+  background-color: #DCFCE7;
+  border-color: #16A34A;
+  color: #166534;
+  font-weight: 600;
+}
+
+/* Warna saat jawaban salah (Merah) */
+.btn-pilihan.salah {
+  background-color: #FEE2E2;
+  border-color: #DC2626;
+  color: #991B1B;
+  font-weight: 600;
+}
+
+/* Kursor kembali normal saat tombol dinonaktifkan */
+.btn-pilihan:disabled {
+  cursor: default;
+}
+
+/* Tombol Lanjut & Tombol Ulangi Kuis */
+.btn-utama {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: #E11D48;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Efek hover tombol utama */
+.btn-utama:hover {
+  background-color: #BE123C;
+  transform: translateY(-1px);
+}
+
+/* Tampilan Skor Akhir */
+.hasil-box {
+  text-align: center;
+}
+
+.teks-skor {
+  color: #9F1239;
+  margin-top: 8px;
+}
+
+.nilai-skor {
+  font-size: 48px;
+  font-weight: 700;
+  color: #E11D48;
+  margin: 16px 0;
+}
+
+.pesan-skor {
+  font-size: 16px;
+  margin-bottom: 24px;
+}
+
+/* Kelas bantuan untuk menyembunyikan elemen */
+.hidden {
+  display: none;
+}

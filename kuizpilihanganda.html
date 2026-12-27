@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Pilihan Ganda - Kelas 10 RPL</title>
+  <!-- Menghubungkan file HTML dengan file CSS -->
+  <link rel="stylesheet" href="pilihanganda.css">
+</head>
+<body>
+
+  <!-- Kartu utama kuis -->
+  <div class="card">
+    
+    <!-- IDE TAMBAHAN: Progress Bar untuk menunjukkan kemajuan kuis -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Bagian Tampilan Kuis -->
+    <div id="quizBox">
+      <p class="nomor-soal" id="nomorSoal">Soal 1 dari 5</p>
+      <h2 class="pertanyaan" id="pertanyaan">Pertanyaan akan muncul di sini</h2>
+
+      <!-- Wadah untuk tombol pilihan jawaban -->
+      <div class="pilihan-list" id="pilihanList"></div>
+
+      <!-- Tombol Lanjut (disembunyikan sebelum memilih jawaban) -->
+      <button class="btn-utama hidden" id="btnLanjut" onclick="soalBerikutnya()">Lanjut</button>
+    </div>
+
+    <!-- Bagian Tampilan Skor Akhir (awalnya disembunyikan) -->
+    <div id="hasilBox" class="hidden hasil-box">
+      <h2>Kuis Selesai!</h2>
+      <p class="teks-skor">Skor kamu adalah:</p>
+      <div class="nilai-skor" id="nilaiSkor">0 / 5</div>
+      <p id="pesanSkor" class="pesan-skor"></p>
+      <button class="btn-utama" onclick="ulangiKuis()">Ulangi Kuis</button>
+    </div>
+
+  </div>
+
+  <!-- Logika JavaScript -->
+  <script>
+    // 1. Data 5 soal disimpan sebagai Array berisi Object
+    const daftarSoal = [
+      {
+        pertanyaan: "Bahasa markup standar yang digunakan untuk membuat struktur halaman web adalah...",
+        pilihan: ["CSS", "HTML", "PHP", "Python"],
+        jawaban: 1 // Indeks dimulai dari 0 (1 = HTML)
+      },
+      {
+        pertanyaan: "Properti CSS yang digunakan untuk mengubah warna teks adalah...",
+        pilihan: ["background-color", "font-color", "color", "text-style"],
+        jawaban: 2 // 2 = color
+      },
+      {
+        pertanyaan: "Tag HTML untuk membuat tombol yang bisa diklik adalah...",
+        pilihan: ["<btn>", "<click>", "<input>", "<button>"],
+        jawaban: 3 // 3 = <button>
+      },
+      {
+        pertanyaan: "Di JavaScript, simbol apa yang digunakan untuk membandingkan nilai dan tipe data sekaligus?",
+        pilihan: ["=", "==", "===", "!="],
+        jawaban: 2 // 2 = ===
+      },
+      {
+        pertanyaan: "Fungsi flex-direction: column pada CSS Flexbox akan menyusun elemen secara...",
+        pilihan: ["Mendatar (ke samping)", "Menurun (ke bawah)", "Menumpuk di tengah", "Tersembunyi"],
+        jawaban: 1 // 1 = Menurun (ke bawah)
+      }
+    ];
+
+    // 2. Variabel untuk menyimpan kondisi kuis
+    let indexSoal = 0;
+    let skor = 0;
+    let sudahDijawab = false;
+
+    // 3. Mengambil elemen HTML berdasarkan id
+    const nomorSoalEl = document.getElementById("nomorSoal");
+    const pertanyaanEl = document.getElementById("pertanyaan");
+    const pilihanListEl = document.getElementById("pilihanList");
+    const btnLanjut = document.getElementById("btnLanjut");
+    const progressBar = document.getElementById("progressBar");
+    const quizBox = document.getElementById("quizBox");
+    const hasilBox = document.getElementById("hasilBox");
+    const nilaiSkorEl = document.getElementById("nilaiSkor");
+    const pesanSkorEl = document.getElementById("pesanSkor");
+
+    // 4. Fungsi untuk menampilkan soal ke layar
+    function tampilkanSoal() {
+      sudahDijawab = false;
+      btnLanjut.classList.add("hidden"); // Sembunyikan tombol Lanjut
+      pilihanListEl.innerHTML = "";      // Kosongkan tombol pilihan sebelumnya
+
+      const soalSekarang = daftarSoal[indexSoal];
+
+      // Update keterangan nomor soal
+      nomorSoalEl.textContent = `Soal ${indexSoal + 1} dari ${daftarSoal.length}`;
+      pertanyaanEl.textContent = soalSekarang.pertanyaan;
+
+      // Update lebar Progress Bar
+      const persen = ((indexSoal) / daftarSoal.length) * 100;
+      progressBar.style.width = persen + "%";
+
+      // Membuat tombol pilihan jawaban sesuai array
+      soalSekarang.pilihan.forEach((teks, index) => {
+        const tombol = document.createElement("button");
+        tombol.textContent = teks;
+        tombol.classList.add("btn-pilihan");
+        tombol.onclick = () => cekJawaban(tombol, index);
+        pilihanListEl.appendChild(tombol);
+      });
+    }
+
+    // 5. Fungsi untuk mengecek apakah jawaban benar atau salah
+    function cekJawaban(tombolDipilih, indexDipilih) {
+      if (sudahDijawab) return; // Mencegah user klik dua kali
+      sudahDijawab = true;
+
+      const soalSekarang = daftarSoal[indexSoal];
+      const semuaTombol = document.querySelectorAll(".btn-pilihan");
+
+      if (indexDipilih === soalSekarang.jawaban) {
+        tombolDipilih.classList.add("benar"); // Jadi hijau
+        skor++;
+      } else {
+        tombolDipilih.classList.add("salah"); // Jadi merah
+        // Tunjukkan juga jawaban yang benar
+        semuaTombol[soalSekarang.jawaban].classList.add("benar");
+      }
+
+      // Nonaktifkan semua tombol pilihan setelah menjawab
+      semuaTombol.forEach(btn => btn.disabled = true);
+
+      // Munculkan tombol Lanjut
+      btnLanjut.classList.remove("hidden");
+    }
+
+    // 6. Fungsi untuk pindah ke soal berikutnya atau tampilkan skor
+    function soalBerikutnya() {
+      indexSoal++;
+
+      if (indexSoal < daftarSoal.length) {
+        tampilkanSoal();
+      } else {
+        tampilkanHasil();
+      }
+    }
+
+    // 7. Fungsi untuk menampilkan layar skor akhir
+    function tampilkanHasil() {
+      progressBar.style.width = "100%"; // Progress penuh
+      quizBox.classList.add("hidden");
+      hasilBox.classList.remove("hidden");
+
+      nilaiSkorEl.textContent = `${skor} / ${daftarSoal.length}`;
+
+      if (skor === daftarSoal.length) {
+        pesanSkorEl.textContent = "Luar biasa! Semua jawaban benar.";
+      } else if (skor >= 3) {
+        pesanSkorEl.textContent = "Bagus! Terus berlatih agar makin jago.";
+      } else {
+        pesanSkorEl.textContent = "Jangan menyerah, coba ulangi lagi ya!";
+      }
+    }
+
+    // 8. Fungsi untuk mengulang kuis dari awal
+    function ulangiKuis() {
+      indexSoal = 0;
+      skor = 0;
+      hasilBox.classList.add("hidden");
+      quizBox.classList.remove("hidden");
+      tampilkanSoal();
+    }
+
+    // Jalankan kuis saat halaman pertama kali dibuka
+    tampilkanSoal();
+  </script>
+</body>
+</html>
