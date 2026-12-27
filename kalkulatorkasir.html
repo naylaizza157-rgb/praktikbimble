@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Kasir</title>
+  <!-- Menghubungkan file CSS -->
+  <link rel="stylesheet" href="kalkulator.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Kalkulator Kasir</h1>
+    <p class="subtitle">Belanja di atas Rp50.000 dapat diskon 10%</p>
+
+    <!-- Form Input Barang -->
+    <div class="form-group">
+      <label for="nama">Nama Barang</label>
+      <input type="text" id="nama" placeholder="Contoh: Buku Tulis">
+    </div>
+
+    <div class="form-group">
+      <label for="harga">Harga (Rp)</label>
+      <input type="number" id="harga" placeholder="Contoh: 15000">
+    </div>
+
+    <div class="form-group">
+      <label for="jumlah">Jumlah</label>
+      <input type="number" id="jumlah" value="1" min="1">
+    </div>
+
+    <button class="btn-tambah" onclick="tambahBarang()">+ Tambah Barang</button>
+
+    <!-- Ide Tampilan Tambahan: Kotak Info Promo -->
+    <div id="info-promo" class="info-promo">
+      Tambah belanjaan di atas Rp50.000 untuk dapat diskon 10%
+    </div>
+
+    <hr>
+
+    <!-- Daftar Belanja -->
+    <h3>Daftar Belanja</h3>
+    <ul id="daftar-belanja">
+      <li class="kosong">Belum ada barang.</li>
+    </ul>
+
+    <hr>
+
+    <!-- Ringkasan Harga -->
+    <div class="ringkasan">
+      <p>Subtotal: <span id="subtotal">Rp0</span></p>
+      
+      <!-- Tulisan hijau muncul otomatis saat dapat diskon -->
+      <p id="teks-diskon" class="diskon-hijau sembunyi">
+        Selamat! Dapat diskon 10%: -<span id="nominal-diskon">Rp0</span>
+      </p>
+
+      <p class="label-total">Total Bayar:</p>
+      <p id="total-bayar" class="total-besar">Rp0</p>
+    </div>
+
+    <button class="btn-reset" onclick="resetKasir()">Hapus Semua</button>
+  </div>
+
+  <!-- Menghubungkan file JavaScript -->
+  <script>
+    // Variabel untuk menyimpan total belanja sementara
+let subtotalBelanja = 0;
+
+// Fungsi untuk mengubah angka menjadi format Rupiah
+function formatRupiah(angka) {
+  return "Rp" + angka.toLocaleString("id-ID");
+}
+
+// Fungsi saat tombol "+ Tambah Barang" diklik
+function tambahBarang() {
+  // Mengambil nilai dari input HTML
+  let nama = document.getElementById("nama").value;
+  let harga = Number(document.getElementById("harga").value);
+  let jumlah = Number(document.getElementById("jumlah").value);
+
+  // Validasi sederhana agar input tidak kosong
+  if (nama === "" || harga <= 0 || jumlah <= 0) {
+    alert("Mohon isi nama, harga, dan jumlah dengan benar!");
+    return;
+  }
+
+  // Menghitung subtotal barang ini
+  let totalItem = harga * jumlah;
+  subtotalBelanja = subtotalBelanja + totalItem;
+
+  // Menampilkan barang ke daftar belanja (<ul>)
+  let daftar = document.getElementById("daftar-belanja");
+  if (daftar.querySelector(".kosong")) {
+    daftar.innerHTML = "";
+  }
+
+  let itemBaru = document.createElement("li");
+  itemBaru.innerHTML = `
+    <span>${nama} (${jumlah} x ${formatRupiah(harga)})</span>
+    <strong>${formatRupiah(totalItem)}</strong>
+  `;
+  daftar.appendChild(itemBaru);
+
+  // Perbarui tampilan total dan diskon
+  hitungTotal();
+
+  // Kosongkan input setelah berhasil ditambah
+  document.getElementById("nama").value = "";
+  document.getElementById("harga").value = "";
+  document.getElementById("jumlah").value = "1";
+}
+
+// Fungsi untuk menghitung diskon dan total akhir
+function hitungTotal() {
+  let diskon = 0;
+  let teksDiskon = document.getElementById("teks-diskon");
+  let infoPromo = document.getElementById("info-promo");
+
+  // Percabangan IF: Belanja di atas Rp50.000 dapat diskon 10%
+  if (subtotalBelanja > 50000) {
+    diskon = subtotalBelanja * 0.10;
+    teksDiskon.classList.remove("sembunyi"); // Tampilkan tulisan hijau
+    infoPromo.innerText = "Diskon 10% sudah aktif!";
+    infoPromo.style.backgroundColor = "#dcfce7";
+    infoPromo.style.color = "#16a34a";
+  } else {
+    teksDiskon.classList.add("sembunyi"); // Sembunyikan tulisan hijau
+    let kurang = 50001 - subtotalBelanja;
+    infoPromo.innerText = "Kurang " + formatRupiah(kurang) + " lagi untuk dapat diskon 10%";
+    infoPromo.style.backgroundColor = "#eff6ff";
+    infoPromo.style.color = "#1e3a8a";
+  }
+
+  let totalAkhir = subtotalBelanja - diskon;
+
+  // Menampilkan angka ke halaman HTML
+  document.getElementById("subtotal").innerText = formatRupiah(subtotalBelanja);
+  document.getElementById("nominal-diskon").innerText = formatRupiah(diskon);
+  document.getElementById("total-bayar").innerText = formatRupiah(totalAkhir);
+}
+
+// Fungsi untuk menghapus semua daftar belanja
+function resetKasir() {
+  subtotalBelanja = 0;
+  document.getElementById("daftar-belanja").innerHTML = '<li class="kosong">Belum ada barang.</li>';
+  document.getElementById("teks-diskon").classList.add("sembunyi");
+  document.getElementById("subtotal").innerText = "Rp0";
+  document.getElementById("total-bayar").innerText = "Rp0";
+
+  let infoPromo = document.getElementById("info-promo");
+  infoPromo.innerText = "Tambah belanjaan di atas Rp50.000 untuk dapat diskon 10%";
+  infoPromo.style.backgroundColor = "#eff6ff";
+  infoPromo.style.color = "#1e3a8a";
+}
+  </script>
+</body>
+</html>
